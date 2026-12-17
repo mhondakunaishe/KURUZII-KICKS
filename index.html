@@ -12,7 +12,8 @@
   <script>
     (function() {
       var s = document.createElement("script");
-      s.src = "https://" + "https://tailwindcss.com";
+      s.src = ["https:/", "https://tailwindcss.com"].join("/");
+
       document.head.appendChild(s);
     })();
   </script>
