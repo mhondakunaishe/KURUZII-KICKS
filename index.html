@@ -25,7 +25,7 @@
   <!-- Sticky Top Navigation -->
   <header class="sticky top-0 z-30 bg-[#070908]/90 backdrop-blur-md border-b border-zinc-800/80 px-4 py-3.5">
     <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
-      <div onclick="handleLogoTap()" class="flex items-center gap-2.5 cursor-pointer select-none" title="Tap 5 times for Owner Price Editor">
+      <div onclick="handleLogoTap()" class="flex items-center gap-2.5 cursor-pointer select-none" title="Tap 5 times for Owner Editor">
         <div class="w-9 h-9 rounded-xl bg-green-500 flex items-center justify-center font-black text-black text-lg shadow-md shadow-green-500/20">
           K
         </div>
@@ -39,7 +39,7 @@
 
       <div class="flex items-center gap-2">
         <button id="adminHeaderBtn" onclick="openAdminModal()" class="hidden bg-amber-400/20 text-amber-300 border border-amber-400/40 text-xs font-bold px-3 py-2 rounded-full">
-          ⚙️ Edit Prices
+          ⚙️ Edit Store
         </button>
         <button onclick="openReferModal()" class="bg-green-500/15 hover:bg-green-500/25 text-green-400 border border-green-500/40 text-xs font-bold px-3.5 py-2 rounded-full transition flex items-center gap-1.5">
           <span>🎁</span> <span class="hidden sm:inline">Refer & Earn</span><span class="sm:hidden">$1.99 Off</span>
@@ -50,7 +50,8 @@
       </div>
     </div>
   </header>
-  <!-- Hero Banner -->
+
+    <!-- Hero Banner -->
   <section class="max-w-6xl mx-auto px-4 pt-5 pb-4">
     <div class="relative overflow-hidden bg-gradient-to-br from-[#0e1511] via-[#0b0f0d] to-zinc-950 border neon-border rounded-3xl p-6 sm:p-8 neon-glow">
       <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
@@ -122,13 +123,13 @@
     </button>
   </div>
 
-    <!-- Owner Price Editor Modal (Tap Logo 5x to open) -->
+    <!-- Owner Price & Music Editor Modal (Tap Logo 5x to open) -->
   <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-[#0e1210] border border-amber-400/40 rounded-3xl max-w-lg w-full max-h-[88vh] flex flex-col p-5 relative shadow-2xl">
       <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
         <div>
           <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">Kuruzii Owner Panel</span>
-          <h3 class="text-lg font-black text-white">Set Your Custom Prices</h3>
+          <h3 class="text-lg font-black text-white">Prices, Photos & Post Music</h3>
         </div>
         <button onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-zinc-900 text-zinc-400 hover:text-white flex items-center justify-center text-sm">✕</button>
       </div>
@@ -147,7 +148,7 @@
             Copy Updated Code
           </button>
         </div>
-        <p class="text-[10px] text-zinc-400 text-center">Tip: Click "Copy Updated Code" to paste into Section 4 on GitHub so everyone sees your new prices!</p>
+        <p class="text-[10px] text-zinc-400 text-center">Tip: Click "Copy Updated Code" to paste into Section 5 on GitHub so everyone hears & sees your updates!</p>
       </div>
     </div>
   </div>
@@ -181,7 +182,7 @@
     </div>
   </div>
 
-  <!-- Slide-Over Cart & Payment Checkout Drawer -->
+    <!-- Slide-Over Cart & Payment Checkout Drawer -->
   <div id="cartDrawer" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex justify-end">
     <div class="bg-[#0c0f0e] border-l border-zinc-800 w-full max-w-md h-full flex flex-col justify-between p-5 overflow-y-auto">
       <div>
@@ -270,7 +271,8 @@
         badge: "🔥 Batch #1 Pre-Order",
         desc: "High-traction firm ground studs. Lock in your size with $15 deposit.",
         sizes: ["UK 7", "UK 8", "UK 9", "UK 10", "UK 11"],
-        img: "https://unsplash.com"
+        img: "https://unsplash.com",
+        audio: ""
       },
       {
         id: 2,
@@ -280,7 +282,8 @@
         badge: "Best Seller",
         desc: "Premium leather upper with cushioned street sole.",
         sizes: ["UK 6", "UK 7", "UK 8", "UK 9", "UK 10"],
-        img: "https://unsplash.com"
+        img: "https://unsplash.com",
+        audio: ""
       },
       {
         id: 3,
@@ -290,7 +293,8 @@
         badge: "New Drop",
         desc: "260GSM thick cotton oversized fit. Add 2 to unlock $1.99 referral off!",
         sizes: ["S", "M", "L", "XL"],
-        img: "https://unsplash.com"
+        img: "https://unsplash.com",
+        audio: ""
       },
       {
         id: 4,
@@ -300,7 +304,8 @@
         badge: "Limited Stock",
         desc: "Soft brushed fleece interior with structured drop-shoulder fit.",
         sizes: ["M", "L", "XL"],
-        img: "https://unsplash.com"
+        img: "https://unsplash.com",
+        audio: ""
       },
       {
         id: 5,
@@ -310,7 +315,8 @@
         badge: "Tarnish-Free",
         desc: "18K plated stainless steel with handset CZ stones.",
         sizes: ["18 inch", "20 inch", "22 inch"],
-        img: "https://unsplash.com"
+        img: "https://unsplash.com",
+        audio: ""
       },
       {
         id: 6,
@@ -320,15 +326,19 @@
         badge: "Waterproof",
         desc: "925 sterling silver post. Pair with any item to hit $20+.",
         sizes: ["8mm", "10mm"],
-        img: "https://unsplash.com"
+        img: "https://unsplash.com",
+        audio: ""
       }
     ];
 
     let PRODUCTS = JSON.parse(localStorage.getItem("kuruzii_products")) || DEFAULT_PRODUCTS;
-    let cart = [];
+
+          let cart = [];
     let currentCategory = "all";
     let activeReferrer = null;
     let logoTaps = 0;
+    let currentAudio = null;
+    let currentPlayingId = null;
 
     const params = new URLSearchParams(window.location.search);
     if (params.get("ref")) {
@@ -352,6 +362,25 @@
       setTimeout(() => { logoTaps = 0; }, 2500);
     }
 
+    function toggleProductMusic(id, audioUrl) {
+      if (!audioUrl) return;
+      if (currentAudio && currentPlayingId === id) {
+        if (currentAudio.paused) currentAudio.play();
+        else currentAudio.pause();
+        renderProducts();
+        return;
+      }
+      if (currentAudio) currentAudio.pause();
+      currentAudio = new Audio(audioUrl);
+      currentPlayingId = id;
+      currentAudio.play();
+      currentAudio.onended = () => {
+        currentPlayingId = null;
+        renderProducts();
+      };
+      renderProducts();
+    }
+
     function openAdminModal() {
       const list = document.getElementById("adminProductList");
       list.innerHTML = PRODUCTS.map((p, idx) => `
@@ -371,7 +400,8 @@
             </select>
             <input id="adm-badge-${idx}" type="text" value="${p.badge}" class="bg-zinc-900 border border-zinc-700 rounded-lg px-2 py-1.5 text-[11px] text-zinc-300" />
           </div>
-          <input id="adm-img-${idx}" type="text" value="${p.img}" placeholder="Image URL" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-2.5 py-1.5 text-[10px] text-zinc-400" />
+          <input id="adm-img-${idx}" type="text" value="${p.img}" placeholder="Photo Image URL" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-2.5 py-1.5 text-[10px] text-zinc-400" />
+          <input id="adm-audio-${idx}" type="text" value="${p.audio || ''}" placeholder="🎵 Optional Music Link (.mp3 URL)" class="w-full bg-zinc-900 border border-green-500/30 rounded-lg px-2.5 py-1.5 text-[10px] text-green-300" />
         </div>
       `).join("");
       document.getElementById("adminModal").classList.remove("hidden");
@@ -386,12 +416,13 @@
         price: parseFloat(document.getElementById(`adm-price-${idx}`).value) || p.price,
         category: document.getElementById(`adm-cat-${idx}`).value,
         badge: document.getElementById(`adm-badge-${idx}`).value.trim() || p.badge,
-        img: document.getElementById(`adm-img-${idx}`).value.trim() || p.img
+        img: document.getElementById(`adm-img-${idx}`).value.trim() || p.img,
+        audio: document.getElementById(`adm-audio-${idx}`).value.trim()
       }));
       localStorage.setItem("kuruzii_products", JSON.stringify(PRODUCTS));
       renderProducts();
       closeAdminModal();
-      alert("Kuruzii prices updated!");
+      alert("Kuruzii prices & music updated!");
     }
 
     function addNewProduct() {
@@ -403,7 +434,8 @@
         badge: "New Arrival",
         desc: "Fresh drop available now. Reserve with 50% deposit.",
         sizes: ["UK 7", "UK 8", "UK 9", "UK 10"],
-        img: "https://unsplash.com"
+        img: "https://unsplash.com",
+        audio: ""
       });
       openAdminModal();
     }
@@ -412,7 +444,7 @@
       saveAdminPrices();
       const snippet = `const DEFAULT_PRODUCTS = ${JSON.stringify(PRODUCTS, null, 2)};`;
       navigator.clipboard.writeText(snippet);
-      alert("Updated product code copied! Replace DEFAULT_PRODUCTS in Section 4 on GitHub to make it live for all buyers.");
+      alert("Updated product code copied! Replace DEFAULT_PRODUCTS in Section 5 on GitHub.");
     }
 
     function renderProducts() {
@@ -435,6 +467,11 @@
             <div class="relative h-52 bg-zinc-900 overflow-hidden">
               <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
               <span class="absolute top-3 left-3 bg-black/85 backdrop-blur text-green-400 text-[10px] font-extrabold px-2.5 py-1 rounded-lg border border-green-500/30">${p.badge}</span>
+              ${p.audio ? `
+                <button onclick="toggleProductMusic(${p.id}, '${p.audio}')" class="absolute bottom-3 right-3 bg-black/85 hover:bg-green-500 text-green-400 hover:text-black border border-green-500/50 text-[11px] font-extrabold px-3 py-1.5 rounded-full backdrop-blur transition flex items-center gap-1.5 shadow-lg">
+                  <span>${currentPlayingId === p.id && currentAudio && !currentAudio.paused ? '⏸ Pause Vibe' : '🎵 Play Vibe'}</span>
+                </button>
+              ` : ''}
             </div>
             <div class="p-4">
               <div class="flex justify-between items-start gap-2">
@@ -458,7 +495,8 @@
         </div>
       `).join("");
     }
-    function filterCategory(cat) {
+
+          function filterCategory(cat) {
       currentCategory = cat;
       document.querySelectorAll(".cat-btn").forEach(btn => {
         if (btn.dataset.cat === cat) {
@@ -591,8 +629,3 @@
   </script>
 </body>
 </html>
-
-      
-      
-  
-  
