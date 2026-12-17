@@ -1,631 +1,384 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KURUZII | Sneakers, Streetwear & Jewelry ZW</title>
+  <title>KURUZII | Sneakers, Streetwear &amp; Jewelry ZW</title>
   <script src="https://tailwindcss.com"></script>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', sans-serif; background-color: #070908; color: #f4f4f5; }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .neon-glow { box-shadow: 0 0 25px rgba(34, 197, 94, 0.18); }
-    .neon-border { border-color: rgba(74, 222, 128, 0.35); }
+    body { background-color: #09090b; color: #f4f4f5; font-family: system-ui, -apple-system, sans-serif; }
+    .gold-grad { background: linear-gradient(135deg, #facc15 0%, #eab308 100%); color: #09090b; }
+    .glass-card { background: #18181b; border: 1px solid #27272a; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 3px; }
   </style>
 </head>
-<body class="min-h-screen pb-24 selection:bg-green-500 selection:text-black">
+<body class="min-h-screen flex flex-col">
 
-  <!-- Dynamic Friend Referral Status Banner -->
-  <div id="refBanner" class="hidden bg-gradient-to-r from-green-600 via-emerald-500 to-green-600 text-black text-xs sm:text-sm font-extrabold px-4 py-2.5 text-center tracking-wide shadow-lg">
-    ⚡ KURUZII VIP INVITE (<span id="refNameDisplay"></span>): Spend $20+ to unlock <span class="underline">$1.99 OFF</span> at checkout!
+    <!-- VIP Referral Top Banner -->
+  <div id="vipBanner" class="hidden bg-yellow-400 text-zinc-950 text-xs sm:text-sm font-bold text-center py-2 px-3">
+    ⚡ KURUZII VIP INVITE (<span id="refNameDisplay"></span>): Spend $20+ to unlock $1.99 OFF at checkout!
   </div>
 
-  <!-- Sticky Top Navigation -->
-  <header class="sticky top-0 z-30 bg-[#070908]/90 backdrop-blur-md border-b border-zinc-800/80 px-4 py-3.5">
-    <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
-      <div onclick="handleLogoTap()" class="flex items-center gap-2.5 cursor-pointer select-none" title="Tap 5 times for Owner Editor">
-        <div class="w-9 h-9 rounded-xl bg-green-500 flex items-center justify-center font-black text-black text-lg shadow-md shadow-green-500/20">
-          K
-        </div>
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur border-b border-zinc-800">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-lg gold-grad flex items-center justify-center font-black text-lg">K</div>
         <div>
-          <h1 class="text-base sm:text-lg font-black tracking-tight text-white leading-none">
-            KURUZII <span class="text-green-400">ZW</span>
-          </h1>
-          <p class="text-[10px] sm:text-[11px] text-zinc-400 font-medium mt-0.5">Sneakers • Streetwear • Ice</p>
+          <h1 class="font-black tracking-wider text-base sm:text-lg leading-none">KURUZII ZW</h1>
+          <p class="text-[11px] text-zinc-400">Sneakers • Streetwear • Ice</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2">
-        <button id="adminHeaderBtn" onclick="openAdminModal()" class="hidden bg-amber-400/20 text-amber-300 border border-amber-400/40 text-xs font-bold px-3 py-2 rounded-full">
-          ⚙️ Edit Store
+        <button onclick="toggleOwnerModal()" class="text-xs bg-zinc-800 hover:bg-zinc-700 px-2.5 py-2 rounded-lg font-medium">
+          ⚙ <span class="hidden sm:inline">Edit Store</span>
         </button>
-        <button onclick="openReferModal()" class="bg-green-500/15 hover:bg-green-500/25 text-green-400 border border-green-500/40 text-xs font-bold px-3.5 py-2 rounded-full transition flex items-center gap-1.5">
-          <span>🎁</span> <span class="hidden sm:inline">Refer & Earn</span><span class="sm:hidden">$1.99 Off</span>
+        <button onclick="toggleReferralModal()" class="text-xs bg-zinc-800 hover:bg-zinc-700 text-yellow-400 border border-yellow-500/30 px-2.5 py-2 rounded-lg font-semibold">
+          🎁 Refer &amp; Earn $1.99
         </button>
-        <button onclick="toggleCart(true)" class="relative bg-green-500 hover:bg-green-400 text-black text-xs font-extrabold px-4 py-2 rounded-full transition shadow-md shadow-green-500/20">
-          Bag (<span id="cartCount">0</span>)
+        <button onclick="toggleCartModal()" class="text-xs gold-grad px-3 py-2 rounded-lg font-extrabold flex items-center gap-1">
+          Bag (<span id="navBagCount">0</span>)
         </button>
       </div>
     </div>
   </header>
 
-    <!-- Hero Banner -->
-  <section class="max-w-6xl mx-auto px-4 pt-5 pb-4">
-    <div class="relative overflow-hidden bg-gradient-to-br from-[#0e1511] via-[#0b0f0d] to-zinc-950 border neon-border rounded-3xl p-6 sm:p-8 neon-glow">
-      <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <div class="max-w-2xl">
-          <div class="inline-flex items-center gap-2 bg-green-500/10 border border-green-500/30 text-green-400 text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
-            <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
-            Kuruzii Batch #1 Pre-Orders & Direct Drops
-          </div>
-          <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight leading-[1.12]">
-            PRO CLEATS, STREET KICKS & ICED DRIP DELIVERED IN ZIM.
-          </h2>
-          <p class="text-zinc-400 text-xs sm:text-sm mt-2.5 leading-relaxed">
-            Reserve your size with a <strong class="text-white">50% deposit</strong> via <strong class="text-green-400">EcoCash, OneMoney, InnBucks, or Cash</strong>. Share your invite link—when a friend buys ($20+), they get <strong class="text-green-400">$1.99 OFF</strong> instantly and you earn <strong class="text-green-400">$1.99 credit</strong>!
-          </p>
-        </div>
+    <!-- Hero Section -->
+  <section class="max-w-6xl mx-auto px-4 pt-6 pb-4 w-full">
+    <div class="glass-card rounded-2xl p-5 sm:p-8 border-yellow-500/20">
+      <span class="inline-block text-xs font-bold uppercase tracking-wider text-yellow-400 bg-yellow-400/10 px-3 py-1 rounded-full mb-3">
+        Kuruzii Batch #1 Pre-Orders &amp; Direct Drops
+      </span>
+      <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-white mb-3">
+        PRO CLEATS, STREET KICKS &amp; ICED DRIP DELIVERED IN ZIM.
+      </h2>
+      <p class="text-sm sm:text-base text-zinc-300 max-w-2xl mb-5">
+        Reserve your size with a <strong class="text-white">50% deposit</strong> via <strong class="text-yellow-400">EcoCash, OneMoney, InnBucks, or Cash</strong>. Share your invite link—when a friend buys ($20+), they get <strong class="text-white">$1.99 OFF</strong> instantly and you earn <strong class="text-white">$1.99 credit</strong>!
+      </p>
 
-        <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0">
-          <button onclick="openReferModal()" class="bg-green-500 hover:bg-green-400 text-black font-black text-xs sm:text-sm px-5 py-3.5 rounded-2xl transition text-center shadow-lg shadow-green-500/20">
-            Generate My $1.99 Invite Link →
-          </button>
-          <a href="https://wa.me" target="_blank" class="bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-bold text-xs px-5 py-3 rounded-2xl transition text-center">
-            💬 WhatsApp Kuruzii: 0781774090
-          </a>
-        </div>
+      <div class="flex flex-wrap gap-3 mb-6">
+        <button onclick="toggleReferralModal()" class="gold-grad font-extrabold text-sm px-4 py-2.5 rounded-xl">
+          Generate My $1.99 Invite Link →
+        </button>
+        <a href="https://wa.me" target="_blank" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm px-4 py-2.5 rounded-xl">
+          💬 WhatsApp Kuruzii: 0781774090
+        </a>
       </div>
 
-      <!-- Trust Strip -->
-      <div class="grid grid-cols-3 gap-2 sm:gap-4 mt-6 pt-5 border-t border-zinc-800/80 text-center sm:text-left">
-        <div>
-          <p class="text-[11px] sm:text-xs font-extrabold text-green-400">✓ 50% DEPOSIT OPTION</p>
-          <p class="text-[10px] sm:text-[11px] text-zinc-400">Pay balance on delivery</p>
+      <!-- Trust Badges -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-zinc-800 text-xs">
+        <div class="bg-zinc-900/80 p-3 rounded-xl">
+          <p class="font-bold text-yellow-400">✓ 50% DEPOSIT OPTION</p>
+          <p class="text-zinc-400">Pay balance on delivery</p>
         </div>
-        <div>
-          <p class="text-[11px] sm:text-xs font-extrabold text-green-400">✓ NATIONWIDE DELIVERY</p>
-          <p class="text-[10px] sm:text-[11px] text-zinc-400">Harare, Chegutu, Byo & more</p>
+        <div class="bg-zinc-900/80 p-3 rounded-xl">
+          <p class="font-bold text-yellow-400">✓ NATIONWIDE DELIVERY</p>
+          <p class="text-zinc-400">Harare, Chegutu, Byo &amp; more</p>
         </div>
-        <div>
-          <p class="text-[11px] sm:text-xs font-extrabold text-green-400">✓ ECOCASH • ONEMONEY • INNBUCKS</p>
-          <p class="text-[10px] sm:text-[11px] text-zinc-400">Instant digital receipts</p>
+        <div class="bg-zinc-900/80 p-3 rounded-xl">
+          <p class="font-bold text-yellow-400">✓ ECOCASH • ONEMONEY • INNBUCKS</p>
+          <p class="text-zinc-400">Instant digital receipts</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Search & Category Filter Bar -->
-  <section class="max-w-6xl mx-auto px-4 py-2 space-y-3">
-    <div class="flex flex-col sm:flex-row gap-2.5 justify-between">
-      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-        <button onclick="filterCategory('all')" class="cat-btn active bg-green-500 text-black text-xs font-extrabold px-4 py-2.5 rounded-full shrink-0 transition" data-cat="all">All Drops</button>
-        <button onclick="filterCategory('sneakers')" class="cat-btn bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 text-xs font-bold px-4 py-2.5 rounded-full shrink-0 transition" data-cat="sneakers">👟 Sneakers & Boots</button>
-        <button onclick="filterCategory('clothes')" class="cat-btn bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 text-xs font-bold px-4 py-2.5 rounded-full shrink-0 transition" data-cat="clothes">👕 Streetwear</button>
-        <button onclick="filterCategory('jewelry')" class="cat-btn bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 text-xs font-bold px-4 py-2.5 rounded-full shrink-0 transition" data-cat="jewelry">⛓️ Jewelry & Ice</button>
-      </div>
-
-      <input id="searchInput" oninput="renderProducts()" type="text" placeholder="Search Predator, hoodies, chains..." class="bg-zinc-900 border border-zinc-800 focus:border-green-500 rounded-full px-4 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none sm:w-64" />
+    <!-- Store Catalog -->
+  <main class="max-w-6xl mx-auto px-4 py-4 flex-1 w-full">
+    <!-- Category Tabs -->
+    <div class="flex flex-wrap gap-2 mb-5">
+      <button onclick="filterCategory('all')" id="tab-all" class="cat-btn gold-grad text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl">All Drops</button>
+      <button onclick="filterCategory('sneakers')" id="tab-sneakers" class="cat-btn bg-zinc-800 text-zinc-200 text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl">👟 Sneakers &amp; Boots</button>
+      <button onclick="filterCategory('streetwear')" id="tab-streetwear" class="cat-btn bg-zinc-800 text-zinc-200 text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl">👕 Streetwear</button>
+      <button onclick="filterCategory('jewelry')" id="tab-jewelry" class="cat-btn bg-zinc-800 text-zinc-200 text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl">⛓ Jewelry &amp; Ice</button>
     </div>
-  </section>
 
-  <!-- Product Grid -->
-  <main class="max-w-6xl mx-auto px-4 pt-3">
-    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    <!-- Product Grid -->
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pb-20"></div>
   </main>
 
-  <!-- Floating Bottom Cart Bar -->
-  <div id="floatingBar" class="hidden fixed bottom-4 inset-x-4 z-30 max-w-md mx-auto">
-    <button onclick="toggleCart(true)" class="w-full bg-green-500 hover:bg-green-400 text-black font-black text-xs sm:text-sm py-3.5 px-5 rounded-2xl shadow-2xl shadow-green-500/30 flex items-center justify-between">
-      <span>View Kuruzii Bag (<span id="floatCount">0</span> items)</span>
-      <span id="floatTotal">$0.00 →</span>
+  <!-- Floating Bottom Bag Bar -->
+  <div class="fixed bottom-4 inset-x-0 px-4 z-30 flex justify-center pointer-events-none">
+    <button onclick="toggleCartModal()" class="pointer-events-auto gold-grad shadow-2xl font-black text-sm px-6 py-3.5 rounded-full flex items-center gap-3">
+      <span>View Kuruzii Bag (<span id="floatBagCount">0</span> items)</span>
+      <span id="floatBagTotal">$0.00</span> →
     </button>
   </div>
 
-    <!-- Owner Price & Music Editor Modal (Tap Logo 5x to open) -->
-  <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-[#0e1210] border border-amber-400/40 rounded-3xl max-w-lg w-full max-h-[88vh] flex flex-col p-5 relative shadow-2xl">
-      <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+    <!-- Order Bag Modal -->
+  <div id="cartModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-zinc-900 border border-zinc-800 w-full max-w-lg rounded-t-2xl sm:rounded-2xl p-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-3 mb-4">
         <div>
-          <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">Kuruzii Owner Panel</span>
-          <h3 class="text-lg font-black text-white">Prices, Photos & Post Music</h3>
+          <h3 class="font-black text-lg text-white">Kuruzii Order Bag</h3>
+          <p class="text-xs text-zinc-400">Select EcoCash, OneMoney, InnBucks or Cash</p>
         </div>
-        <button onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-zinc-900 text-zinc-400 hover:text-white flex items-center justify-center text-sm">✕</button>
+        <button onclick="toggleCartModal()" class="bg-zinc-800 hover:bg-zinc-700 w-8 h-8 rounded-lg font-bold">✕</button>
       </div>
 
-      <div id="adminProductList" class="overflow-y-auto space-y-3 my-3 pr-1"></div>
+      <div id="cartItemsList" class="space-y-2.5 mb-4"></div>
 
-      <div class="border-t border-zinc-800 pt-3 space-y-2">
-        <button onclick="addNewProduct()" class="w-full bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs py-2.5 rounded-xl">
-          + Add New Item
-        </button>
-        <div class="grid grid-cols-2 gap-2">
-          <button onclick="saveAdminPrices()" class="bg-green-500 hover:bg-green-400 text-black font-black text-xs py-3 rounded-xl">
-            Save Changes
-          </button>
-          <button onclick="copyProductCode()" class="bg-amber-400 hover:bg-amber-300 text-black font-black text-xs py-3 rounded-xl">
-            Copy Updated Code
-          </button>
+      <div class="bg-zinc-950 p-3.5 rounded-xl border border-zinc-800 space-y-1.5 text-sm mb-4">
+        <div class="flex justify-between text-zinc-400"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+        <div id="discountRow" class="hidden flex justify-between text-emerald-400 font-semibold">
+          <span>🎁 Friend Referral Discount ($20+ Order)</span><span>-$1.99</span>
         </div>
-        <p class="text-[10px] text-zinc-400 text-center">Tip: Click "Copy Updated Code" to paste into Section 5 on GitHub so everyone hears & sees your updates!</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- Refer & Earn Modal -->
-  <div id="referModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-[#0e1210] border neon-border rounded-3xl max-w-md w-full p-6 relative shadow-2xl">
-      <button onclick="closeReferModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-zinc-900 text-zinc-400 hover:text-white flex items-center justify-center text-sm">✕</button>
-      <span class="inline-block bg-green-500/15 text-green-400 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md mb-2">
-        Kuruzii VIP Referral Program
-      </span>
-      <h3 class="text-xl font-black text-white">Give $1.99 Off, Get $1.99 Credit</h3>
-      <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">
-        Create your personal invite link below. When a friend orders <strong class="text-white">$20 or more</strong> through your link, they automatically get <strong class="text-green-400">$1.99 OFF</strong> and we credit <strong class="text-green-400">$1.99</strong> toward your next Kuruzii order!
-      </p>
-      <div class="mt-4">
-        <label class="block text-[11px] font-bold text-zinc-300 uppercase tracking-wider mb-1.5">Your Name or Nickname</label>
-        <div class="flex gap-2">
-          <input id="refInput" type="text" placeholder="e.g. TinoZW" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-green-500" />
-          <button onclick="generateRefLink()" class="bg-green-500 hover:bg-green-400 text-black font-black text-xs px-4 py-2.5 rounded-xl shrink-0">Generate</button>
+        <div class="flex justify-between text-base font-black text-white pt-1 border-t border-zinc-800">
+          <span>Total Order Value</span><span id="cartTotal">$0.00</span>
+        </div>
+        <div class="flex justify-between text-sm font-bold text-yellow-400">
+          <span>Amount Due Today</span><span id="amountDueToday">$0.00</span>
         </div>
       </div>
-      <div id="refOutputBox" class="hidden mt-4 bg-zinc-950 border border-zinc-800 rounded-2xl p-3.5 space-y-2.5">
-        <p class="text-[11px] text-green-400 font-bold">✓ Your Personal Kuruzii Link is Ready:</p>
-        <input id="generatedUrl" type="text" readonly class="w-full bg-zinc-900 text-zinc-200 text-xs px-3 py-2.5 rounded-xl border border-zinc-800 focus:outline-none" />
-        <div class="grid grid-cols-2 gap-2">
-          <button onclick="copyRefLink()" class="bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold py-2.5 rounded-xl">Copy Link</button>
-          <button onclick="shareRefWhatsApp()" class="bg-green-500 hover:bg-green-400 text-black text-xs font-extrabold py-2.5 rounded-xl">Share on WhatsApp</button>
-        </div>
-      </div>
-    </div>
-  </div>
 
-    <!-- Slide-Over Cart & Payment Checkout Drawer -->
-  <div id="cartDrawer" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex justify-end">
-    <div class="bg-[#0c0f0e] border-l border-zinc-800 w-full max-w-md h-full flex flex-col justify-between p-5 overflow-y-auto">
-      <div>
-        <div class="flex items-center justify-between border-b border-zinc-800 pb-3.5">
+      <div class="space-y-3">
+        <input id="custName" type="text" placeholder="Your Full Name" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+        <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <h3 class="text-lg font-black text-white">Kuruzii Order Bag</h3>
-            <p class="text-[11px] text-zinc-400">Select EcoCash, OneMoney, InnBucks or Cash</p>
+            <label class="block text-[11px] text-zinc-400 mb-1">City / Town</label>
+            <select id="custCity" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2.5 text-sm text-white">
+              <option>Chegutu</option><option>Harare</option><option>Bulawayo</option>
+              <option>Kadoma</option><option>Gweru</option><option>Mutare</option>
+              <option>Kwekwe</option><option>Other Town</option>
+            </select>
           </div>
-          <button onclick="toggleCart(false)" class="w-8 h-8 rounded-full bg-zinc-900 text-zinc-400 hover:text-white flex items-center justify-center text-sm">✕</button>
-        </div>
-        <div id="refThresholdNotice" class="hidden mt-3 bg-zinc-900 border border-zinc-700 rounded-xl p-2.5 text-[11px] text-zinc-300"></div>
-        <div id="cartItems" class="divide-y divide-zinc-800/80 my-3"></div>
-      </div>
-
-      <div class="border-t border-zinc-800 pt-4 space-y-3">
-        <div class="space-y-1.5 text-sm">
-          <div class="flex justify-between text-zinc-400 text-xs">
-            <span>Subtotal</span>
-            <span id="subTotal">$0.00</span>
-          </div>
-          <div id="discountRow" class="hidden flex justify-between text-green-400 font-bold text-xs">
-            <span>🎁 Friend Referral Discount ($20+ Order)</span>
-            <span>-$1.99</span>
-          </div>
-          <div class="flex justify-between text-base font-black text-white pt-2 border-t border-zinc-800">
-            <span>Total Payable</span>
-            <span id="finalTotal" class="text-green-400">$0.00</span>
-          </div>
-        </div>
-
-        <div class="space-y-2 pt-1">
-          <input id="custName" type="text" placeholder="Your Full Name" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-green-500" />
-          
-          <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="text-[10px] font-bold text-zinc-400 uppercase block mb-1">City / Town</label>
-              <select id="custCity" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-green-500">
-                <option value="Chegutu">Chegutu</option>
-                <option value="Harare">Harare</option>
-                <option value="Bulawayo">Bulawayo</option>
-                <option value="Kadoma">Kadoma</option>
-                <option value="Gweru">Gweru</option>
-                <option value="Mutare">Mutare</option>
-                <option value="Kwekwe">Kwekwe</option>
-                <option value="Other Town">Other Town</option>
-              </select>
-            </div>
-            <div>
-              <label class="text-[10px] font-bold text-zinc-400 uppercase block mb-1">Payment Option</label>
-              <select id="payPlan" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-green-500">
-                <option value="50% Deposit Now (Balance on Delivery)">50% Deposit Now</option>
-                <option value="100% Full Payment">100% Full Payment</option>
-              </select>
-            </div>
-          </div>
-
           <div>
-            <label class="text-[10px] font-bold text-zinc-400 uppercase block mb-1">Payment Method</label>
-            <select id="payMethod" class="w-full bg-zinc-950 border border-green-500/50 rounded-xl px-3 py-2.5 text-xs font-bold text-green-400 focus:outline-none">
-              <option value="EcoCash USD">📱 EcoCash USD</option>
-              <option value="OneMoney USD">📱 OneMoney USD</option>
-              <option value="InnBucks">💳 InnBucks</option>
-              <option value="Cash in Hand (USD)">💵 Cash in Hand (USD)</option>
+            <label class="block text-[11px] text-zinc-400 mb-1">Payment Option</label>
+            <select id="payOption" onchange="renderCart()" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2.5 text-sm text-white">
+              <option value="50">50% Deposit Now</option>
+              <option value="100">100% Full Payment</option>
             </select>
           </div>
         </div>
-
-        <button onclick="checkoutWhatsApp()" class="w-full bg-green-500 hover:bg-green-400 text-black font-black text-sm py-3.5 rounded-2xl transition shadow-lg shadow-green-500/20">
+        <div>
+          <label class="block text-[11px] text-zinc-400 mb-1">Payment Method</label>
+          <select id="payMethod" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2.5 text-sm text-white">
+            <option>📱 EcoCash USD</option>
+            <option>📱 OneMoney USD</option>
+            <option>💳 InnBucks</option>
+            <option>💵 Cash in Hand (USD)</option>
+          </select>
+        </div>
+        <button onclick="checkoutWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-black py-3.5 rounded-xl text-sm shadow-lg">
           Complete Order via WhatsApp →
         </button>
       </div>
     </div>
   </div>
 
-    <script>
-    const STORE_WHATSAPP = "263781774090";
-    const REFERRAL_DISCOUNT = 1.99;
-    const MIN_ORDER_FOR_DISCOUNT = 20.00;
-
-    const DEFAULT_PRODUCTS = [
-      {
-        id: 1,
-        name: "Predator Elite FG Football Boots",
-        category: "sneakers",
-        price: 35.00,
-        badge: "🔥 Batch #1 Pre-Order",
-        desc: "High-traction firm ground studs. Lock in your size with $15 deposit.",
-        sizes: ["UK 7", "UK 8", "UK 9", "UK 10", "UK 11"],
-        img: "https://unsplash.com",
-        audio: ""
-      },
-      {
-        id: 2,
-        name: "Air Retro Low Street Sneakers",
-        category: "sneakers",
-        price: 40.00,
-        badge: "Best Seller",
-        desc: "Premium leather upper with cushioned street sole.",
-        sizes: ["UK 6", "UK 7", "UK 8", "UK 9", "UK 10"],
-        img: "https://unsplash.com",
-        audio: ""
-      },
-      {
-        id: 3,
-        name: "Heavyweight Boxy Streetwear Tee",
-        category: "clothes",
-        price: 18.00,
-        badge: "New Drop",
-        desc: "260GSM thick cotton oversized fit. Add 2 to unlock $1.99 referral off!",
-        sizes: ["S", "M", "L", "XL"],
-        img: "https://unsplash.com",
-        audio: ""
-      },
-      {
-        id: 4,
-        name: "Essential Fleece Street Hoodie",
-        category: "clothes",
-        price: 30.00,
-        badge: "Limited Stock",
-        desc: "Soft brushed fleece interior with structured drop-shoulder fit.",
-        sizes: ["M", "L", "XL"],
-        img: "https://unsplash.com",
-        audio: ""
-      },
-      {
-        id: 5,
-        name: "Iced Miami Cuban Link Chain (12mm)",
-        category: "jewelry",
-        price: 22.00,
-        badge: "Tarnish-Free",
-        desc: "18K plated stainless steel with handset CZ stones.",
-        sizes: ["18 inch", "20 inch", "22 inch"],
-        img: "https://unsplash.com",
-        audio: ""
-      },
-      {
-        id: 6,
-        name: "VVS Style Iced Stud Earrings",
-        category: "jewelry",
-        price: 12.00,
-        badge: "Waterproof",
-        desc: "925 sterling silver post. Pair with any item to hit $20+.",
-        sizes: ["8mm", "10mm"],
-        img: "https://unsplash.com",
-        audio: ""
-      }
-    ];
-
-    let PRODUCTS = JSON.parse(localStorage.getItem("kuruzii_products")) || DEFAULT_PRODUCTS;
-
-          let cart = [];
-    let currentCategory = "all";
-    let activeReferrer = null;
-    let logoTaps = 0;
-    let currentAudio = null;
-    let currentPlayingId = null;
-
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("ref")) {
-      activeReferrer = params.get("ref").trim().replace(/[^a-zA-Z0-9_-]/g, "");
-      if (activeReferrer) {
-        document.getElementById("refBanner").classList.remove("hidden");
-        document.getElementById("refNameDisplay").innerText = activeReferrer;
-      }
-    }
-    if (params.get("admin") === "1") {
-      document.getElementById("adminHeaderBtn").classList.remove("hidden");
-    }
-
-    function handleLogoTap() {
-      logoTaps++;
-      if (logoTaps >= 5) {
-        logoTaps = 0;
-        document.getElementById("adminHeaderBtn").classList.remove("hidden");
-        openAdminModal();
-      }
-      setTimeout(() => { logoTaps = 0; }, 2500);
-    }
-
-    function toggleProductMusic(id, audioUrl) {
-      if (!audioUrl) return;
-      if (currentAudio && currentPlayingId === id) {
-        if (currentAudio.paused) currentAudio.play();
-        else currentAudio.pause();
-        renderProducts();
-        return;
-      }
-      if (currentAudio) currentAudio.pause();
-      currentAudio = new Audio(audioUrl);
-      currentPlayingId = id;
-      currentAudio.play();
-      currentAudio.onended = () => {
-        currentPlayingId = null;
-        renderProducts();
-      };
-      renderProducts();
-    }
-
-    function openAdminModal() {
-      const list = document.getElementById("adminProductList");
-      list.innerHTML = PRODUCTS.map((p, idx) => `
-        <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-3 space-y-2">
-          <div class="flex gap-2">
-            <input id="adm-name-${idx}" type="text" value="${p.name}" class="w-2/3 bg-zinc-900 border border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-bold" />
-            <div class="w-1/3 flex items-center bg-zinc-900 border border-green-500/50 rounded-lg px-2">
-              <span class="text-green-400 text-xs font-bold mr-1">$</span>
-              <input id="adm-price-${idx}" type="number" step="0.01" value="${p.price}" class="w-full bg-transparent text-xs text-green-400 font-black focus:outline-none" />
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <select id="adm-cat-${idx}" class="bg-zinc-900 border border-zinc-700 rounded-lg px-2 py-1.5 text-[11px] text-white">
-              <option value="sneakers" ${p.category === 'sneakers' ? 'selected' : ''}>Sneakers</option>
-              <option value="clothes" ${p.category === 'clothes' ? 'selected' : ''}>Clothes</option>
-              <option value="jewelry" ${p.category === 'jewelry' ? 'selected' : ''}>Jewelry</option>
-            </select>
-            <input id="adm-badge-${idx}" type="text" value="${p.badge}" class="bg-zinc-900 border border-zinc-700 rounded-lg px-2 py-1.5 text-[11px] text-zinc-300" />
-          </div>
-          <input id="adm-img-${idx}" type="text" value="${p.img}" placeholder="Photo Image URL" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-2.5 py-1.5 text-[10px] text-zinc-400" />
-          <input id="adm-audio-${idx}" type="text" value="${p.audio || ''}" placeholder="🎵 Optional Music Link (.mp3 URL)" class="w-full bg-zinc-900 border border-green-500/30 rounded-lg px-2.5 py-1.5 text-[10px] text-green-300" />
+  <!-- VIP Referral Modal -->
+  <div id="referralModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-zinc-800 w-full max-w-md rounded-2xl p-5">
+      <div class="flex items-center justify-between mb-3">
+        <span class="text-xs font-bold text-yellow-400 uppercase">Kuruzii VIP Referral Program</span>
+        <button onclick="toggleReferralModal()" class="bg-zinc-800 w-8 h-8 rounded-lg font-bold">✕</button>
+      </div>
+      <h3 class="font-black text-xl text-white mb-2">Give $1.99 Off, Get $1.99 Credit</h3>
+      <p class="text-xs text-zinc-300 mb-4">Create your personal invite link below. When a friend orders <strong>$20 or more</strong> through your link, they automatically get <strong>$1.99 OFF</strong> and we credit <strong>$1.99</strong> toward your next Kuruzii order!</p>
+      <div class="flex gap-2 mb-3">
+        <input id="refInputName" type="text" placeholder="Your Name or Nickname (e.g. TinoZW)" class="flex-1 bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2 text-sm text-white" />
+        <button onclick="generateRefLink()" class="gold-grad font-bold text-sm px-4 py-2 rounded-xl">Generate</button>
+      </div>
+      <div id="refOutputBox" class="hidden bg-zinc-950 border border-zinc-800 p-3 rounded-xl space-y-2">
+        <p class="text-xs text-emerald-400 font-bold">✓ Your Personal Kuruzii Link is Ready:</p>
+        <input id="generatedUrl" readonly class="w-full bg-zinc-900 text-xs text-zinc-200 p-2 rounded border border-zinc-700" />
+        <div class="flex gap-2">
+          <button onclick="copyRefLink()" class="flex-1 bg-zinc-800 hover:bg-zinc-700 text-xs font-bold py-2 rounded-lg">Copy Link</button>
+          <button onclick="shareRefWhatsApp()" class="flex-1 bg-emerald-600 text-xs font-bold py-2 rounded-lg">Share on WhatsApp</button>
         </div>
-      `).join("");
-      document.getElementById("adminModal").classList.remove("hidden");
-    }
+      </div>
+    </div>
+  </div>
+  <!-- Owner Quick-Add Modal -->
+  <div id="ownerModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-zinc-800 w-full max-w-md rounded-2xl p-5 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-black text-lg text-white">Kuruzii Owner Panel</h3>
+        <button onclick="toggleOwnerModal()" class="bg-zinc-800 w-8 h-8 rounded-lg font-bold">✕</button>
+      </div>
+      <p class="text-xs text-zinc-400 mb-3">Add a new product drop to your browser preview:</p>
+      <div class="space-y-2.5 mb-4">
+        <input id="newTitle" type="text" placeholder="Product Name (e.g. Nike Air Force 1 White)" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2 text-sm" />
+        <div class="grid grid-cols-2 gap-2">
+          <input id="newPrice" type="number" placeholder="Price USD (e.g. 35)" class="bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2 text-sm" />
+          <select id="newCat" class="bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2 text-sm">
+            <option value="sneakers">Sneakers &amp; Boots</option>
+            <option value="streetwear">Streetwear</option>
+            <option value="jewelry">Jewelry &amp; Ice</option>
+          </select>
+        </div>
+        <input id="newSizes" type="text" placeholder="Sizes (e.g. UK 7, 8, 9, 10)" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2 text-sm" />
+        <input id="newImg" type="text" placeholder="Image URL (optional)" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2 text-sm" />
+        <button onclick="addNewProduct()" class="w-full gold-grad font-extrabold text-sm py-2.5 rounded-xl">+ Add Item to Store</button>
+      </div>
+    </div>
+  </div>
 
-    function closeAdminModal() { document.getElementById("adminModal").classList.add("hidden"); }
+  <script>
+    const STORE_WHATSAPP = "263781774090";
+    let products = JSON.parse(localStorage.getItem("kuruzii_products")) || [
+      { id: 1, name: "Nike Mercurial Vapor Pro Cleats", category: "sneakers", price: 38, sizes: "UK 7, 8, 9, 10", img: "https://unsplash.com" },
+      { id: 2, name: "Air Jordan 4 Retro Black Cat", category: "sneakers", price: 45, sizes: "UK 7, 8, 9, 10, 11", img: "https://unsplash.com" },
+      { id: 3, name: "Nike Air Force 1 Triple White", category: "sneakers", price: 30, sizes: "UK 6, 7, 8, 9, 10", img: "https://unsplash.com" },
+      { id: 4, name: "Heavyweight Boxy Graphic Tee", category: "streetwear", price: 18, sizes: "M, L, XL", img: "https://unsplash.com" },
+      { id: 5, name: "Essentials Fleece Street Hoodie", category: "streetwear", price: 28, sizes: "M, L, XL", img: "https://unsplash.com" },
+      { id: 6, name: "18K Iced Cuban Link Chain (20\")", category: "jewelry", price: 22, sizes: "20 inch / 12mm", img: "https://unsplash.com" }
+    ];
+    let cart = [];
+    let currentFilter = "all";
+    let referrer = new URLSearchParams(window.location.search).get("ref") || "";
 
-    function saveAdminPrices() {
-      PRODUCTS = PRODUCTS.map((p, idx) => ({
-        ...p,
-        name: document.getElementById(`adm-name-${idx}`).value.trim() || p.name,
-        price: parseFloat(document.getElementById(`adm-price-${idx}`).value) || p.price,
-        category: document.getElementById(`adm-cat-${idx}`).value,
-        badge: document.getElementById(`adm-badge-${idx}`).value.trim() || p.badge,
-        img: document.getElementById(`adm-img-${idx}`).value.trim() || p.img,
-        audio: document.getElementById(`adm-audio-${idx}`).value.trim()
-      }));
-      localStorage.setItem("kuruzii_products", JSON.stringify(PRODUCTS));
-      renderProducts();
-      closeAdminModal();
-      alert("Kuruzii prices & music updated!");
-    }
-
-    function addNewProduct() {
-      PRODUCTS.push({
-        id: Date.now(),
-        name: "New Kuruzii Drop",
-        category: "sneakers",
-        price: 25.00,
-        badge: "New Arrival",
-        desc: "Fresh drop available now. Reserve with 50% deposit.",
-        sizes: ["UK 7", "UK 8", "UK 9", "UK 10"],
-        img: "https://unsplash.com",
-        audio: ""
-      });
-      openAdminModal();
-    }
-
-    function copyProductCode() {
-      saveAdminPrices();
-      const snippet = `const DEFAULT_PRODUCTS = ${JSON.stringify(PRODUCTS, null, 2)};`;
-      navigator.clipboard.writeText(snippet);
-      alert("Updated product code copied! Replace DEFAULT_PRODUCTS in Section 5 on GitHub.");
+        if (referrer) {
+      document.getElementById("vipBanner").classList.remove("hidden");
+      document.getElementById("refNameDisplay").textContent = referrer;
     }
 
     function renderProducts() {
       const grid = document.getElementById("productGrid");
-      const query = document.getElementById("searchInput").value.toLowerCase().trim();
-      const filtered = PRODUCTS.filter(p => {
-        const matchCat = currentCategory === "all" || p.category === currentCategory;
-        const matchText = p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query);
-        return matchCat && matchText;
-      });
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full text-center py-12 text-zinc-500 text-sm">No items match your search.</div>`;
-        return;
-      }
-
+      const filtered = currentFilter === "all" ? products : products.filter(p => p.category === currentFilter);
       grid.innerHTML = filtered.map(p => `
-        <div class="bg-[#0e1210] border border-zinc-800/90 hover:border-green-500/40 rounded-3xl overflow-hidden flex flex-col justify-between transition group">
+        <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between">
           <div>
-            <div class="relative h-52 bg-zinc-900 overflow-hidden">
-              <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-              <span class="absolute top-3 left-3 bg-black/85 backdrop-blur text-green-400 text-[10px] font-extrabold px-2.5 py-1 rounded-lg border border-green-500/30">${p.badge}</span>
-              ${p.audio ? `
-                <button onclick="toggleProductMusic(${p.id}, '${p.audio}')" class="absolute bottom-3 right-3 bg-black/85 hover:bg-green-500 text-green-400 hover:text-black border border-green-500/50 text-[11px] font-extrabold px-3 py-1.5 rounded-full backdrop-blur transition flex items-center gap-1.5 shadow-lg">
-                  <span>${currentPlayingId === p.id && currentAudio && !currentAudio.paused ? '⏸ Pause Vibe' : '🎵 Play Vibe'}</span>
-                </button>
-              ` : ''}
-            </div>
+            <img src="${p.img}" alt="${p.name}" class="w-full h-52 object-cover bg-zinc-800" onerror="this.src='https://placehold.co'" />
             <div class="p-4">
-              <div class="flex justify-between items-start gap-2">
-                <h3 class="font-extrabold text-sm sm:text-base text-white leading-snug">${p.name}</h3>
-                <span class="font-black text-green-400 text-base sm:text-lg shrink-0">$${p.price.toFixed(2)}</span>
+              <div class="flex items-start justify-between gap-2 mb-1">
+                <h3 class="font-bold text-white text-base leading-snug">${p.name}</h3>
+                <span class="font-black text-yellow-400 text-lg">$${p.price}</span>
               </div>
-              <p class="text-[11px] text-zinc-400 mt-1 leading-relaxed">${p.desc}</p>
-              <div class="mt-3">
-                <label class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block mb-1">Size / Length:</label>
-                <select id="size-${p.id}" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-green-500">
-                  ${p.sizes.map(s => `<option value="${s}">${s}</option>`).join("")}
-                </select>
-              </div>
+              <p class="text-xs text-zinc-400 mb-3">Sizes: ${p.sizes}</p>
             </div>
           </div>
           <div class="px-4 pb-4">
-            <button onclick="addToCart(${p.id})" class="w-full bg-zinc-100 hover:bg-green-500 text-black font-black text-xs py-3 rounded-xl transition">
-              + Add to Bag
+            <button onclick="addToCart(${p.id})" class="w-full gold-grad font-extrabold text-xs sm:text-sm py-2.5 rounded-xl active:scale-95 transition">
+              + Add to Kuruzii Bag
             </button>
           </div>
         </div>
       `).join("");
     }
 
-          function filterCategory(cat) {
-      currentCategory = cat;
+    function filterCategory(cat) {
+      currentFilter = cat;
       document.querySelectorAll(".cat-btn").forEach(btn => {
-        if (btn.dataset.cat === cat) {
-          btn.className = "cat-btn active bg-green-500 text-black text-xs font-extrabold px-4 py-2.5 rounded-full shrink-0 transition";
-        } else {
-          btn.className = "cat-btn bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 text-xs font-bold px-4 py-2.5 rounded-full shrink-0 transition";
-        }
+        btn.className = "cat-btn bg-zinc-800 text-zinc-200 text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl";
       });
+      document.getElementById("tab-" + cat).className = "cat-btn gold-grad text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl";
       renderProducts();
     }
 
     function addToCart(id) {
-      const product = PRODUCTS.find(p => p.id === id);
-      const size = document.getElementById(`size-${id}`).value;
-      cart.push({ ...product, selectedSize: size, uid: Date.now() + Math.random() });
-      updateCartUI();
-      toggleCart(true);
+      const item = products.find(p => p.id === id);
+      if (!item) return;
+      const existing = cart.find(c => c.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ ...item, qty: 1 });
+      renderCart();
     }
 
-    function removeFromCart(uid) {
-      cart = cart.filter(item => item.uid !== uid);
-      updateCartUI();
+    function removeFromCart(id) {
+      cart = cart.filter(c => c.id !== id);
+      renderCart();
     }
 
-    function updateCartUI() {
-      const count = cart.length;
-      document.getElementById("cartCount").innerText = count;
-      document.getElementById("floatCount").innerText = count;
-
-      const itemsBox = document.getElementById("cartItems");
-      if (count === 0) {
-        itemsBox.innerHTML = `<p class="text-xs text-zinc-500 py-10 text-center">Your Kuruzii bag is empty. Add sneakers, streetwear, or jewelry to begin.</p>`;
-        document.getElementById("floatingBar").classList.add("hidden");
-      } else {
-        document.getElementById("floatingBar").classList.remove("hidden");
-        itemsBox.innerHTML = cart.map(item => `
-          <div class="py-3 flex items-center justify-between gap-2">
-            <div>
-              <p class="text-xs font-bold text-white">${item.name}</p>
-              <p class="text-[11px] text-zinc-400">Size: <span class="text-zinc-200">${item.selectedSize}</span> • $${item.price.toFixed(2)}</p>
-            </div>
-            <button onclick="removeFromCart(${item.uid})" class="text-[11px] font-semibold text-red-400 hover:text-red-300 px-2 py-1">Remove</button>
-          </div>
-        `).join("");
-      }
-
-      const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
-      const qualifiesForDiscount = activeReferrer && subtotal >= MIN_ORDER_FOR_DISCOUNT;
-      const discount = qualifiesForDiscount ? REFERRAL_DISCOUNT : 0;
+    function renderCart() {
+      const list = document.getElementById("cartItemsList");
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      const discount = (referrer && subtotal >= 20) ? 1.99 : 0;
       const total = Math.max(0, subtotal - discount);
+      const payOpt = document.getElementById("payOption").value;
+      const dueNow = payOpt === "50" ? (total * 0.5) : total;
 
-      document.getElementById("subTotal").innerText = `$${subtotal.toFixed(2)}`;
-      document.getElementById("finalTotal").innerText = `$${total.toFixed(2)}`;
-      document.getElementById("floatTotal").innerText = `$${total.toFixed(2)} →`;
+      document.getElementById("navBagCount").textContent = count;
+      document.getElementById("floatBagCount").textContent = count;
+      document.getElementById("floatBagTotal").textContent = "$" + total.toFixed(2);
+      document.getElementById("cartSubtotal").textContent = "$" + subtotal.toFixed(2);
+      document.getElementById("cartTotal").textContent = "$" + total.toFixed(2);
+      document.getElementById("amountDueToday").textContent = "$" + dueNow.toFixed(2);
 
-      const noticeBox = document.getElementById("refThresholdNotice");
-      if (activeReferrer && subtotal > 0 && subtotal < MIN_ORDER_FOR_DISCOUNT) {
-        const needed = (MIN_ORDER_FOR_DISCOUNT - subtotal).toFixed(2);
-        noticeBox.innerHTML = `🎁 Add <strong class="text-green-400">$${needed} more</strong> to unlock your <strong class="text-green-400">$1.99 Friend Discount</strong>!`;
-        noticeBox.classList.remove("hidden");
-      } else {
-        noticeBox.classList.add("hidden");
+      const discRow = document.getElementById("discountRow");
+      if (discount > 0) discRow.classList.remove("hidden");
+      else discRow.classList.add("hidden");
+
+      if (cart.length === 0) {
+        list.innerHTML = `<p class="text-xs text-zinc-400 text-center py-4">Your Kuruzii bag is empty. Add sneakers, streetwear, or jewelry to begin.</p>`;
+        return;
       }
 
-      if (discount > 0) {
-        document.getElementById("discountRow").classList.remove("hidden");
-      } else {
-        document.getElementById("discountRow").classList.add("hidden");
+      list.innerHTML = cart.map(item => `
+        <div class="flex items-center justify-between bg-zinc-950 p-3 rounded-xl border border-zinc-800 text-xs">
+          <div>
+            <p class="font-bold text-white">${item.name} (x${item.qty})</p>
+            <p class="text-zinc-400">$${item.price} each • Sizes: ${item.sizes}</p>
+          </div>
+          <button onclick="removeFromCart(${item.id})" class="text-red-400 font-bold px-2 py-1">Remove</button>
+        </div>
+      `).join("");
+    }
+
+    function checkoutWhatsApp() {
+      if (cart.length === 0) {
+        alert("Your bag is empty! Add an item first.");
+        return;
       }
+      const name = document.getElementById("custName").value.trim() || "Customer";
+      const city = document.getElementById("custCity").value;
+      const payOpt = document.getElementById("payOption").value === "50" ? "50% Deposit Now" : "100% Full Payment";
+      const method = document.getElementById("payMethod").value;
+      const total = document.getElementById("cartTotal").textContent;
+      const dueNow = document.getElementById("amountDueToday").textContent;
+
+      const itemsText = cart.map(i => `• ${i.name} x${i.qty} ($${i.price * i.qty})`).join("\n");
+      const refNote = referrer ? `\n🎁 VIP Referral Code: ${referrer} (-$1.99 applied)` : "";
+
+      const msg = `🔥 *NEW KURUZII ZW ORDER* 🔥\n\n*Customer:* ${name}\n*City:* ${city}\n\n*Items:*\n${itemsText}${refNote}\n\n*Total Order:* ${total}\n*Option:* ${payOpt}\n*Due Now:* ${dueNow}\n*Payment Method:* ${method}\n\nPlease confirm availability & payment details!`;
+      window.open(`https://wa.me{STORE_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
-    function toggleCart(forceOpen = null) {
-      const drawer = document.getElementById("cartDrawer");
-      if (forceOpen === true) drawer.classList.remove("hidden");
-      else if (forceOpen === false) drawer.classList.add("hidden");
-      else drawer.classList.toggle("hidden");
-    }
-
-    function openReferModal() { document.getElementById("referModal").classList.remove("hidden"); }
-    function closeReferModal() { document.getElementById("referModal").classList.add("hidden"); }
+    function toggleCartModal() { document.getElementById("cartModal").classList.toggle("hidden"); }
+    function toggleReferralModal() { document.getElementById("referralModal").classList.toggle("hidden"); }
+    function toggleOwnerModal() { document.getElementById("ownerModal").classList.toggle("hidden"); }
 
     function generateRefLink() {
-      const raw = document.getElementById("refInput").value.trim().replace(/[^a-zA-Z0-9_-]/g, "");
-      if (!raw) return alert("Please enter your name or handle first.");
-      const baseUrl = window.location.origin + window.location.pathname;
-      const fullLink = `${baseUrl}?ref=${raw}`;
-      document.getElementById("generatedUrl").value = fullLink;
+      const raw = document.getElementById("refInputName").value.trim().replace(/[^a-zA-Z0-9_-]/g, "");
+      if (!raw) return alert("Enter your name or nickname first!");
+      const base = window.location.origin + window.location.pathname;
+      document.getElementById("generatedUrl").value = `${base}?ref=${raw}`;
       document.getElementById("refOutputBox").classList.remove("hidden");
     }
 
     function copyRefLink() {
-      const input = document.getElementById("generatedUrl");
-      input.select();
-      navigator.clipboard.writeText(input.value);
-      alert("Invite link copied! Share it on WhatsApp so friends get $1.99 off.");
+      const inp = document.getElementById("generatedUrl");
+      inp.select();
+      navigator.clipboard.writeText(inp.value);
+      alert("Invite link copied!");
     }
 
     function shareRefWhatsApp() {
       const link = document.getElementById("generatedUrl").value;
-      const msg = encodeURIComponent(`🔥 Check out KURUZII for Predator boots, streetwear & iced jewelry in Zim! Pay via EcoCash, OneMoney or InnBucks & use my VIP link to get $1.99 OFF any order of $20+: ${link}`);
-      window.open(`https://wa.me{msg}`, "_blank");
+      const text = `Yo! Check out Kuruzii ZW for pro cleats, sneakers & iced drip. Use my VIP link for $1.99 OFF orders $20+: ${link}`;
+      window.open(`https://wa.me{encodeURIComponent(text)}`, "_blank");
     }
 
-    function checkoutWhatsApp() {
-      if (cart.length === 0) return alert("Your bag is empty!");
-      const name = document.getElementById("custName").value.trim();
-      if (!name) return alert("Please enter your full name so we can prepare your receipt.");
-
-      const city = document.getElementById("custCity").value;
-      const payPlan = document.getElementById("payPlan").value;
-      const payMethod = document.getElementById("payMethod").value;
-      const orderId = "KZ-" + Math.floor(1000 + Math.random() * 9000);
-      const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
-      const qualifies = activeReferrer && subtotal >= MIN_ORDER_FOR_DISCOUNT;
-      const discount = qualifies ? REFERRAL_DISCOUNT : 0;
-      const total = Math.max(0, subtotal - discount);
-
-      const itemLines = cart.map((i, idx) => `${idx + 1}. ${i.name} (${i.selectedSize}) — $${i.price.toFixed(2)}`).join("\n");
-      const refLine = qualifies
-        ? `\n🎁 VIP Referral Code: ${activeReferrer} (-$1.99 Discount Applied)`
-        : (activeReferrer ? `\nℹ️ Referral Code: ${activeReferrer} (Under $20 min for discount)` : "");
-
-      const message = `*KURUZII — NEW ORDER (${orderId})*\n\n*Customer:* ${name}\n*City:* ${city}\n*Payment Method:* ${payMethod}\n*Payment Plan:* ${payPlan}\n\n*Items Ordered:*\n${itemLines}${refLine}\n\n*Subtotal:* $${subtotal.toFixed(2)}\n*Total Payable:* $${total.toFixed(2)} USD`;
-
-      window.open(`https://wa.me{STORE_WHATSAPP}?text=${encodeURIComponent(message)}`, "_blank");
+    function addNewProduct() {
+      const name = document.getElementById("newTitle").value.trim();
+      const price = parseFloat(document.getElementById("newPrice").value);
+      const category = document.getElementById("newCat").value;
+      const sizes = document.getElementById("newSizes").value.trim() || "Standard";
+      const img = document.getElementById("newImg").value.trim() || "https://placehold.co";
+      if (!name || !price) return alert("Enter product name and price!");
+      products.unshift({ id: Date.now(), name, price, category, sizes, img });
+      localStorage.setItem("kuruzii_products", JSON.stringify(products));
+      renderProducts();
+      toggleOwnerModal();
     }
 
     renderProducts();
-    updateCartUI();
+    renderCart();
   </script>
 </body>
 </html>
+
+  
