@@ -2,15 +2,26 @@
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#09090b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="logo.png" />
   <title>KURUZII ZW | Sneakers, Jewelry &amp; Wear</title>
-  <script src="https://tailwindcss.com"></script>
+  <script>
+    (function() {
+      var s = document.createElement("script");
+      s.src = "https://" + "https://tailwindcss.com";
+      document.head.appendChild(s);
+    })();
+  </script>
   <style>
-    body { background-color: #09090b; color: #f4f4f5; font-family: system-ui, -apple-system, sans-serif; }
+    body { background-color: #09090b; color: #f4f4f5; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
     .gold-grad { background: linear-gradient(135deg, #facc15 0%, #eab308 100%); color: #09090b; }
-    .glass-card { background: #18181b; border: 1px solid #27272a; }
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 3px; }
+    .glass-card { background: #18181b; border: 1px solid #27272a; box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.7); }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 4px; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -20,23 +31,29 @@
     ⚡ KURUZII VIP INVITE (<span id="refNameDisplay"></span>): Spend $20+ to unlock $1.99 OFF at checkout!
   </div>
 
-  <!-- Navbar -->
-  <header class="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur border-b border-zinc-800">
+  <!-- App Navbar -->
+  <header class="sticky top-0 z-40 bg-zinc-950/95 backdrop-blur border-b border-zinc-800">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-lg gold-grad flex items-center justify-center font-black text-lg">K</div>
+        <div class="relative w-10 h-10 rounded-xl overflow-hidden border border-yellow-400/60 bg-zinc-900 flex items-center justify-center shrink-0">
+          <img src="logo.png" alt="KURUZII" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover" />
+          <span style="display:none;" class="w-full h-full gold-grad font-black text-lg items-center justify-center">K</span>
+        </div>
         <div>
-          <h1 class="font-black tracking-wider text-base sm:text-lg leading-none">KURUZII ZW</h1>
-          <p class="text-[11px] text-zinc-400">Sneakers • Jewelry • Wear</p>
+          <h1 class="font-black tracking-wider text-base sm:text-lg leading-none text-white">KURUZII ZW</h1>
+          <p class="text-[11px] text-yellow-400 font-medium">Sneakers • Jewelry • Wear</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <button onclick="toggleOwnerModal()" class="text-xs bg-zinc-800 hover:bg-zinc-700 px-2.5 py-2 rounded-lg font-medium">
-          ⚙ <span class="hidden sm:inline">Edit Store</span>
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="installAppBtn" onclick="installPWA()" class="hidden text-xs bg-yellow-400/15 hover:bg-yellow-400/25 text-yellow-400 border border-yellow-400/40 px-2.5 py-2 rounded-lg font-bold">
+          📲 Install
+        </button>
+        <button onclick="toggleOwnerModal()" class="text-xs bg-zinc-800 hover:bg-zinc-700 px-2.5 py-2 rounded-lg font-medium text-zinc-200">
+          ⚙ <span class="hidden sm:inline">Studio</span>
         </button>
         <button onclick="toggleReferralModal()" class="text-xs bg-zinc-800 hover:bg-zinc-700 text-yellow-400 border border-yellow-500/30 px-2.5 py-2 rounded-lg font-semibold">
-          🎁 Refer &amp; Earn $1.99
+          🎁 $1.99
         </button>
         <button onclick="toggleCartModal()" class="text-xs gold-grad px-3 py-2 rounded-lg font-extrabold flex items-center gap-1">
           Bag (<span id="navBagCount">0</span>)
@@ -46,38 +63,42 @@
   </header>
 
     <!-- Hero Section -->
-  <section class="max-w-6xl mx-auto px-4 pt-6 pb-4 w-full">
-    <div class="glass-card rounded-2xl p-5 sm:p-8 border-yellow-500/20">
-      <span class="inline-block text-xs font-bold uppercase tracking-wider text-yellow-400 bg-yellow-400/10 px-3 py-1 rounded-full mb-3">
-        Kuruzii Batch #1 Pre-Orders &amp; Direct Drops
-      </span>
-      <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-white mb-3">
+  <section class="max-w-6xl mx-auto px-4 pt-5 pb-3 w-full">
+    <div class="glass-card rounded-2xl p-5 sm:p-7 border-yellow-500/20">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-yellow-400 bg-yellow-400/10 px-3 py-1 rounded-full">
+          Kuruzii Batch #1 • Zimbabwe
+        </span>
+        <span class="text-[11px] text-emerald-400 font-semibold">● Accepting Orders</span>
+      </div>
+
+      <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-white mb-2.5">
         PRO CLEATS, STREET KICKS &amp; ICED DRIP DELIVERED IN ZIM.
       </h2>
-      <p class="text-sm sm:text-base text-zinc-300 max-w-2xl mb-5">
+      <p class="text-xs sm:text-sm text-zinc-300 max-w-2xl mb-5 leading-relaxed">
         Reserve your size with a <strong class="text-white">50% deposit</strong> via <strong class="text-yellow-400">EcoCash, OneMoney, InnBucks, or Cash</strong>. Share your invite link—when a friend buys ($20+), they get <strong class="text-white">$1.99 OFF</strong> instantly and you earn <strong class="text-white">$1.99 credit</strong>!
       </p>
 
-      <div class="flex flex-wrap gap-3 mb-6">
-        <button onclick="toggleReferralModal()" class="gold-grad font-extrabold text-sm px-4 py-2.5 rounded-xl">
+      <div class="flex flex-wrap gap-2.5 mb-5">
+        <button onclick="toggleReferralModal()" class="gold-grad font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow">
           Generate My $1.99 Invite Link →
         </button>
-        <a href="https://wa.me" target="_blank" rel="noopener" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm px-4 py-2.5 rounded-xl">
+        <button onclick="openDirectWhatsApp()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow">
           💬 WhatsApp Kuruzii: 0781774090
-        </a>
+        </button>
       </div>
 
       <!-- Trust Badges -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-zinc-800 text-xs">
-        <div class="bg-zinc-900/80 p-3 rounded-xl">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-4 border-t border-zinc-800 text-xs">
+        <div class="bg-zinc-900/90 p-3 rounded-xl border border-zinc-800/80">
           <p class="font-bold text-yellow-400">✓ 50% DEPOSIT OPTION</p>
           <p class="text-zinc-400">Pay balance on delivery</p>
         </div>
-        <div class="bg-zinc-900/80 p-3 rounded-xl">
+        <div class="bg-zinc-900/90 p-3 rounded-xl border border-zinc-800/80">
           <p class="font-bold text-yellow-400">✓ NATIONWIDE DELIVERY</p>
           <p class="text-zinc-400">Chegutu, Harare, Byo &amp; more</p>
         </div>
-        <div class="bg-zinc-900/80 p-3 rounded-xl">
+        <div class="bg-zinc-900/90 p-3 rounded-xl border border-zinc-800/80">
           <p class="font-bold text-yellow-400">✓ ECOCASH • ONEMONEY • INNBUCKS</p>
           <p class="text-zinc-400">Instant digital receipts</p>
         </div>
@@ -86,7 +107,7 @@
   </section>
 
     <!-- Store Catalog -->
-  <main class="max-w-6xl mx-auto px-4 py-4 flex-1 w-full">
+  <main class="max-w-6xl mx-auto px-4 py-3 flex-1 w-full">
     <!-- Category Tabs -->
     <div class="flex flex-wrap gap-2 mb-5">
       <button onclick="filterCategory('all')" id="tab-all" class="cat-btn gold-grad text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl">All Drops</button>
@@ -99,9 +120,9 @@
     <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pb-24"></div>
   </main>
 
-  <!-- Floating Bottom Bag Bar -->
+  <!-- Floating Bottom App Bag Bar -->
   <div class="fixed bottom-4 inset-x-0 px-4 z-30 flex justify-center pointer-events-none">
-    <button onclick="toggleCartModal()" class="pointer-events-auto gold-grad shadow-2xl font-black text-sm px-6 py-3.5 rounded-full flex items-center gap-3">
+    <button onclick="toggleCartModal()" class="pointer-events-auto gold-grad shadow-2xl font-black text-xs sm:text-sm px-6 py-3.5 rounded-full flex items-center gap-3 border border-yellow-300/40">
       <span>View Kuruzii Bag (<span id="floatBagCount">0</span> items)</span>
       <span id="floatBagTotal">$0.00</span> →
     </button>
@@ -241,8 +262,29 @@
     let cart = [];
     let currentFilter = "all";
     let referrer = new URLSearchParams(window.location.search).get("ref") || "";
+    let deferredPrompt = null;
 
-        if (referrer) {
+        window.addEventListener("beforeinstallprompt", function(e) {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById("installAppBtn").classList.remove("hidden");
+    });
+
+    function installPWA() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function() {
+        deferredPrompt = null;
+        document.getElementById("installAppBtn").classList.add("hidden");
+      });
+    }
+
+    function openDirectWhatsApp() {
+      var url = "https://" + "wa.me/" + STORE_WHATSAPP;
+      window.open(url, "_blank");
+    }
+
+    if (referrer) {
       document.getElementById("vipBanner").classList.remove("hidden");
       document.getElementById("refNameDisplay").textContent = referrer;
     }
@@ -261,9 +303,9 @@
         grid.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-8 text-center">
           <p class="font-bold text-white text-base mb-1">Batch #1 Drops Coming Soon</p>
           <p class="text-xs text-zinc-400 mb-4">New Sneakers, Jewelry &amp; Wear are loading shortly. Tap below to request your size on WhatsApp!</p>
-          <a href="https://wa.me" target="_blank" rel="noopener" class="inline-block bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-4 py-2.5 rounded-xl">
+          <button onclick="openDirectWhatsApp()" class="inline-block bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-4 py-2.5 rounded-xl">
             💬 Request Kicks on WhatsApp (0781774090)
-          </a>
+          </button>
         </div>`;
         return;
       }
@@ -389,7 +431,8 @@
       const refNote = referrer ? `\n🎁 VIP Referral Code: ${referrer} (-$1.99 applied)` : "";
 
       const msg = `🔥 *NEW KURUZII ZW ORDER* 🔥\n\n*Customer:* ${name}\n*City:* ${city}\n\n*Items:*\n${itemsText}${refNote}\n\n*Total Order:* ${total}\n*Option:* ${payOpt}\n*Due Now:* ${dueNow}\n*Payment Method:* ${method}\n\nPlease confirm availability & payment details!`;
-      window.open(`https://wa.me{STORE_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
+      var waUrl = "https://" + "wa.me/" + STORE_WHATSAPP + "?text=" + encodeURIComponent(msg);
+      window.open(waUrl, "_blank");
     }
 
     function toggleCartModal() { document.getElementById("cartModal").classList.toggle("hidden"); }
@@ -414,7 +457,8 @@
     function shareRefWhatsApp() {
       const link = document.getElementById("generatedUrl").value;
       const text = `Yo! Check out Kuruzii ZW for pro cleats, sneakers, jewelry & wear. Use my VIP link for $1.99 OFF orders $20+: ${link}`;
-      window.open(`https://wa.me{encodeURIComponent(text)}`, "_blank");
+      var shareUrl = "https://" + "wa.me/?text=" + encodeURIComponent(text);
+      window.open(shareUrl, "_blank");
     }
 
     function addNewProduct() {
